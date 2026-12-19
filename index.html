@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
+<title>拾光 · 家庭入口</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main class="wrap">
+<header class="top">
+  <div class="brand">拾光 <small>RESTORE</small></div>
+  <span class="tag keyed-only">家庭固定入口</span>
+</header>
+<section class="card hero">
+  <div class="mark" aria-hidden="true">拾</div>
+  <h1>拾光</h1>
+  <p class="lead keyed-only">把老照片和视频修复得更清晰</p>
+  <p class="bare-msg" id="bareMsg" hidden>请使用家人发来的完整链接</p>
+  <div id="panel" class="panel keyed-only" hidden>
+    <p id="status" class="status info" role="status" aria-live="polite">正在检查家庭入口…</p>
+    <button id="enter" class="btn primary" type="button" disabled>进入照片和视频修复</button>
+    <button id="recheck" class="btn secondary" type="button">重新检查</button>
+    <p class="note">上传、修复、对比和下载都在家庭修复站内完成。请收藏本页；持有完整书签的人可以获取后续家庭修复站地址，请勿公开转发。此入口不能替代任务链接的权限保护。</p>
+    <p class="stamp" id="stamp" hidden><strong>上次启动时已验证</strong>：如果电脑突然断电、睡眠或断网，记录可能滞后，不能保证实时在线。</p>
+  </div>
+</section>
+<footer class="foot keyed-only">拾光家庭试用 · 本页面不收集或上传任何文件</footer>
+</main>
+<script src="./app.js"></script>
+</body>
+</html>
