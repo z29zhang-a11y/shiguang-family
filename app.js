@@ -189,8 +189,15 @@
 
   async function evaluate() {
     setStatus('checking', 'info', '正在检查家庭入口…');
+    let timer;
     try {
-      const record = await fetchEndpointRecord();
+      const record = await Promise.race([
+        fetchEndpointRecord(),
+        new Promise((_, reject) => {
+          timer = setTimeout(() => reject(new AppError('network-error',
+            '检查超时，请检查网络后点“重新检查”。')), 10000);
+        })
+      ]);
       const target = await decryptTarget(record);
       setStatus('ready', 'ok', '已就绪 · 上次启动时已验证');
       return { ok: true, target };
@@ -202,6 +209,8 @@
         setStatus('network-error', 'err', '检查失败，请稍后再点“重新检查”。');
       }
       return { ok: false };
+    } finally {
+      clearTimeout(timer);
     }
   }
 
@@ -241,16 +250,16 @@
   enterBtn.addEventListener('click', async () => {
     if (busy || !cryptoKey) return;
     setBusy(true);
-    let result;
-    try { result = await evaluate(); } catch (_) {
-      setStatus('network-error', 'err', '检查失败，请稍后再点“重新检查”。');
-      result = { ok: false };
-    }
-    if (result && result.ok && result.target) {
+    try {
+      const result = await evaluate();
+      if (!result.ok || !result.target) return;
+      setStatus('ready', 'info', '正在打开修复站… 若未跳转，请重试或用系统浏览器打开完整链接。');
       window.location.assign(result.target);
-      return;
+    } catch (_) {
+      setStatus('ready', 'warn', '浏览器未能打开修复站，请重试或用系统浏览器打开完整链接。');
+    } finally {
+      setBusy(false);
     }
-    setBusy(false);
   });
 
   recheckBtn.addEventListener('click', async () => {
@@ -259,5 +268,8 @@
     try { await evaluate(); } finally { setBusy(false); }
   });
 
+  window.addEventListener('pageshow', event => {
+    if (event.persisted && cryptoKey && !busy) recheckBtn.click();
+  });
   initialize();
 })();
